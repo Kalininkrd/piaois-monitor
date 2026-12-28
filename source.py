@@ -64,8 +64,10 @@ def collect(path,n):
         w.writerow(header)
         for row in live(n):
             w.writerow(row)
+            f.flush()
             print(*row,flush=True)
 
 if __name__=='__main__':
     import sys
     collect(sys.argv[1],int(sys.argv[2]))
+
